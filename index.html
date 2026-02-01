@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2026 日本關西之旅 | 行程總覽</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #4353ff; /* App 主色調 */
+            --bg-color: #f4f7f9;
+            --card-bg: #ffffff;
+            --text-main: #2c3e50;
+            --text-sub: #7f8c8d;
+            --accent-blue: #eef2ff;
+            --highlight-red: #ff4757;
+            --transport-color: #3498db;
+            --spot-color: #27ae60;
+            --food-color: #f39c12;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            padding-bottom: 80px; /* 預留底部空間 */
+        }
+
+        /* 頂部 Header */
+        .header {
+            background: linear-gradient(135deg, #4353ff, #2c3e50);
+            color: white;
+            padding: 25px 20px 15px;
+            border-bottom-left-radius: 25px;
+            border-bottom-right-radius: 25px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 15px rgba(67, 83, 255, 0.3);
+        }
+
+        .trip-title {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 5px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .trip-date {
+            font-size: 14px;
+            opacity: 0.9;
+            margin-bottom: 20px;
+        }
+
+        /* 導覽列 (Tabs) */
+        .nav-tabs {
+            display: flex;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .nav-item {
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 12px;
+            padding: 10px 0;
+            text-align: center;
+            color: white;
+            cursor: pointer;
+            flex: 1;
+            transition: all 0.2s;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .nav-item.active {
+            background: white;
+            color: var(--primary-color);
+            font-weight: bold;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            transform: translateY(-2px);
+        }
+
+        .nav-day {
+            font-size: 14px;
+            font-weight: 700;
+            display: block;
+        }
+        
+        .nav-desc {
+            font-size: 11px;
+            display: block;
+            margin-top: 2px;
+        }
+
+        /* 內容容器 */
+        .container {
+            padding: 20px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* 每日標題卡片 */
+        .day-summary {
+            background: white;
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-left: 5px solid var(--primary-color);
+        }
+
+        .day-summary h2 {
+            font-size: 20px;
+            color: var(--text-main);
+            margin-bottom: 5px;
+        }
+
+        .day-summary p {
+            font-size: 13px;
+            color: var(--text-sub);
+        }
+
+        /* 行程卡片樣式 */
+        .timeline-item {
+            background: white;
+            border-radius: 16px;
+            padding: 18px;
+            margin-bottom: 15px;
+            position: relative;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+            border-left: 4px solid #ddd;
+        }
+
+        /* 不同類型的顏色標記 */
+        .type-transport { border-left-color: var(--transport-color); }
+        .type-spot { border-left-color: var(--spot-color); }
+        .type-food { border-left-color: var(--food-color); }
+
+        .time-badge {
+            background: var(--accent-blue);
+            color: var(--primary-color);
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-weight: 700;
+            font-size: 16px;
+            display: inline-block;
+            margin-bottom: 8px;
+        }
+
+        .item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+
+        .item-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-bottom: 5px;
+        }
+
+        .cost-tag {
+            background: #fff0f0;
+            color: #e74c3c;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 13px;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+        .item-detail {
+            font-size: 14px;
+            color: #555;
+            margin-top: 8px;
+            line-height: 1.6;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .detail-row {
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+        }
+
+        .detail-row i {
+            margin-top: 3px;
+            width: 16px;
+            text-align: center;
+        }
+
+        /* 重點提示框 */
+        .note-box {
+            background-color: #fef9e7;
+            border: 1px solid #f9e79f;
+            color: #9a7d0a;
+            padding: 10px;
+            border-radius: 8px;
+            font-size: 13px;
+            margin-top: 10px;
+        }
+        
+        .note-box strong {
+            color: #d35400;
+        }
+
+        /* 頁面切換動畫 */
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.4s ease;
+        }
+        .tab-content.active { display: block; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* 時刻表表格樣式 */
+        .schedule-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        .schedule-table th {
+            background: var(--primary-color);
+            color: white;
+            padding: 10px;
+            text-align: left;
+            font-size: 14px;
+        }
+        .schedule-table td {
+            padding: 12px 10px;
+            border-bottom: 1px solid #eee;
+            color: var(--text-main);
+            font-size: 15px;
+        }
+        .schedule-table tr:last-child td { border-bottom: none; }
+        
+        .bus-section {
+            margin-bottom: 30px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <div class="trip-title"><i class="fa-solid fa-plane-departure"></i> 2026 日本關西冬旅</div>
+        <div class="trip-date">Feb 09 - Feb 11, 2026</div>
+
+        <div class="nav-tabs">
+            <div class="nav-item active" onclick="switchTab('day2', this)">
+                <span class="nav-day">D2</span>
+                <span class="nav-desc">神戶</span>
+            </div>
+            <div class="nav-item" onclick="switchTab('day3', this)">
+                <span class="nav-day">D3</span>
+                <span class="nav-desc">清水寺</span>
+            </div>
+            <div class="nav-item" onclick="switchTab('day4', this)">
+                <span class="nav-day">D4</span>
+                <span class="nav-desc">嵐山宇治</span>
+            </div>
+            <div class="nav-item" onclick="switchTab('bus-info', this)">
+                <span class="nav-day">時刻表</span>
+                <span class="nav-desc">公車資訊</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+
+        <div id="day2" class="tab-content active">
+            <div class="day-summary">
+                <div>
+                    <h2>神戶動物王國一日遊</h2>
+                    <p>住宿：神戶喜來登飯店 (Kobe Bay Sheraton)</p>
+                </div>
+                <div style="text-align: right;">
+                    <span style="font-size: 24px;">9°C</span><br>☀️
+                </div>
+            </div>
+
+            <div class="timeline-item type-transport">
+                <div class="item-header">
+                    <div class="time-badge">09:15</div>
+                    <div class="cost-tag">¥450 (刷卡/現金)</div>
+                </div>
+                <div class="item-title">🚌 搭乘 21 號系統巴士</div>
+                <div class="item-detail">
+                    <div class="detail-row">
+                        <i class="fa-solid fa-location-dot"></i>
+                        <span><strong>上車：</strong>神戶喜來登 1F 門口</span>
+                    </div>
+                    <div class="detail-row">
+                        <i class="fa-solid fa-arrow-right"></i>
+                        <span><strong>方向：</strong>往「三宮 / 新神戶」方向</span>
+                    </div>
+                    <div class="detail-row">
+                        <i class="fa-solid fa-clock"></i>
+                        <span><strong>車程：</strong>約 25 分鐘</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="timeline-item type-transport">
+                <div class="item-header">
+                    <div class="time-badge">09:40</div>
+                </div>
+                <div class="item-title">🚶 步行轉乘 (重要!)</div>
+                <div class="item-detail">
+                    <div class="detail-row">
+                        <i class="fa-solid fa-map-pin"></i>
+                        <span><strong>下車點：</strong>三宮山手 (北向き)</span>
+                    </div>
+                    <div class="detail-row">
+                        <i class="fa-solid fa-person-walking"></i>
+                        <span><strong>步行：</strong>約 5-8 分鐘至 Port Liner 三宮站</span>
+                    </div>
+                    <div class="note-box">
+                        <i class="fa-solid fa-circle-exclamation"></i>
+                        <strong>必做任務：</strong>進站前先去 2F 服務台購買「動物王國套票 (Set Ticket)」，價格 ¥2,200 (含來回車票+門票)，現省 ¥580！
+                    </div>
+                </div>
+            </div>
+
+            <div class="timeline-item type-transport">
+                <div class="item-header">
+                    <div class="time-badge">10:05</div>
+                    <div class="cost-tag">使用套票</div>
+                </div>
+                <div class="item-title">🚝 Port Liner 高架電車</div>
+                <div class="item-detail">
+                    <div class="detail-row">
+                        <i class="fa-solid fa-train"></i>
+                        <span><strong>路線：</strong>往「神戶機場 (Kobe Airport)」方向</span>
+                    </div>
+                    <div class="detail-row">
+                        <i class="fa-solid fa-stop"></i>
+                        <span><strong>下車：</strong>計算科學中心站 (動物王國前)</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="timeline-item type-spot">
+                <div class="item-header">
+                    <div class="time-badge">10:30</div>
+                    <div class="cost-tag">使用套票</div>
+                </div>
+                <div class="item-title">🦁 神戶動物王國</div>
+                <div class="item-detail">
+                    <span>• 零距離接觸水豚、觀賞飛鳥秀。<br>• 預計停留至 13:00。</span>
+                </div>
+            </div>
+
+            <div class="timeline-item type-transport">
+                <div class="item-header">
+                    <div class="time-badge">13:00</div>
+                    <div class="cost-tag">使用套票</div>
+                </div>
+                <div class="item-title">🚝 返回三宮市區</div>
+                <div class="item-detail">
+                    <div class="detail-row">
+                        <i class="fa-solid fa-arrow-left"></i>
+                        <span>搭乘 Port Liner 往「三宮」方向</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="timeline-item type-food">
+                <div class="item-header">
+                    <div class="time-badge">13:20</div>
+                </div>
+                <div class="item-title">🍜 三宮午餐時光 (Lunch)</div>
+                <div class="item-detail">
+                    <span>三宮車站周邊商店街用餐。</span>
+                </div>
+            </div>
+            
+            <div class="timeline-item type-transport">
+                <div class="item-header">
+                    <div class="time-badge">回程</div>
+                    <div class="cost-tag">¥450</div>
+                </div>
+                <div class="item-title">🚌 返回飯店 (注意站牌)</div>
+                <div class="item-detail">
+                    <div class="detail-row">
+                        <i class="fa-solid fa-triangle-exclamation"></i>
+                        <span><strong>搭車點：</strong>「神戶阪急百貨」北側站牌</span>
+                    </div>
+                    <div class="detail-row">
+                        <i class="fa-solid fa-arrow-right"></i>
+                        <span><strong>方向：</strong>往「六甲人工島」方向</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="day3" class="tab-content">
+            <div class="day-summary">
+                <div>
+                    <h2>移動日：前進京都清水寺</h2>
+                    <p>行李：早上在飯店櫃台寄送</p>
+                </div>
+                <div style="text-align: right;">
+                    <span style="font-size: 24px;">8°C</span><br>☁️
+                </div>
+            </div>
+
+            <div class="timeline-item type-transport">
+                <div class="item-header">
+                    <div class="time-badge">09:45</div>
+                    <div class="cost-tag">¥450</div>
+                </div>
+                <div class="item-title">🚌 直達新神戶站</div>
+                <div class="item-detail">
+                    <div class="detail-row">
+                        <i class="fa-solid fa-bus"></i>
+                        <span><strong>21 號巴士：</strong>飯店門口上車，終點站下車。</span>
+                    </div>
+                    <span>此路線直達新幹線入口，最省力！</span>
+                </div>
+            </div>
+
+            <div class="timeline-item type-transport">
+                <div class="item-header">
+                    <div class="time-badge">10:30</div>
+                    <div class="cost-tag">¥2,870</div>
+                </div>
+                <div class="item-title">🚄 新幹線 (前往京都)</div>
+                <div class="item-detail">
+                    <div class="detail-row">
+                        <i class="fa-solid fa-ticket"></i>
+                        <span>購買「自由席」車票。</span>
+                    </div>
+                    <div class="detail-row">
+                        <i class="fa-solid fa-arrow-right"></i>
+                        <span><strong>方向：</strong>往「名古屋 / 東京」方向</span>
+                    </div>
+                    <span>車程僅 28 分鐘。抵達京都站後，建議先在車站吃午餐 (拉麵小路)。</span>
+                </div>
+            </div>
+
+            <div class="timeline-item type-transport">
+                <div class="item-header">
+                    <div class="time-badge">13:00</div>
+                    <div class="cost-tag">¥230</div>
+                </div>
+                <div class="item-title">🚌 轉乘 206 號公車</div>
+                <div class="item-detail">
+                    <div class="detail-row">
+                        <i class="fa-solid fa-map-marker-alt"></i>
+                        <span><strong>上車：</strong>京都站烏丸口 (北側) <strong>D2 站牌</strong></span>
+                    </div>
+                    <div class="detail-row">
+                        <i class="fa-solid fa-flag"></i>
+                        <span><strong>方向：</strong>往「清水寺 / 祇園」方向</span>
+                    </div>
+                    <div class="detail-row">
+                        <i class="fa-solid fa-stop"></i>
+                        <span><strong>下車：</strong>清水道 (Kiyomizu-michi)</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="timeline-item type-transport">
+                <div class="item-header">
+                    <div class="time-badge">13:25</div>
+                </div>
+                <div class="item-title">🏔️ 體力挑戰：好漢坡</div>
+                <div class="item-detail">
+                    <span>下公車後需步行爬坡約 12-15 分鐘才能抵達仁王門。</span>
+                    <div class="note-box">
+                        <i class="fa-solid fa-shoe-prints"></i> 請穿好走的鞋子！
+                    </div>
+                </div>
+            </div>
+
+            <div class="timeline-item type-spot">
+                <div class="item-header">
+                    <div class="time-badge">13:45</div>
+                </div>
+                <div class="item-title">🏯 清水寺 & 二三年坂</div>
+                <div class="item-detail">
+                    <span>參觀路線：清水舞台 → 地主神社 → 順路下山。<br>回程走二三年坂、八坂神社 (下坡路)，沿途可買抹茶點心。</span>
+                </div>
+            </div>
+
+            <div class="timeline-item type-spot">
+                <div class="item-header">
+                    <div class="time-badge">18:30</div>
+                </div>
+                <div class="item-title">🏨 入住空庭酒店</div>
+                <div class="item-detail">
+                    <div class="detail-row">
+                        <i class="fa-solid fa-hotel"></i>
+                        <span>Sora Niwa Terrace Kyoto (四条河原町)</span>
+                    </div>
+                    <span>晚餐在飯店周邊解決 (燒肉/居酒屋)。</span>
+                </div>
+            </div>
+        </div>
+
+        <div id="day4" class="tab-content">
+            <div class="day-summary">
+                <div>
+                    <h2>嵐山 & 宇治：東西大橫貫</h2>
+                    <p>交通：阪急 + JR + 京阪</p>
+                </div>
+                <div style="text-align: right;">
+                    <span style="font-size: 24px;">10°C</span><br>☁️
+                </div>
+            </div>
+
+            <div class="timeline-item type-transport">
+                <div class="item-header">
+                    <div class="time-badge">08:30</div>
+                    <div class="cost-tag">¥230</div>
+                </div>
+                <div class="item-title">🚃 阪急電鐵 (往嵐山)</div>
+                <div class="item-detail">
+                    <div class="detail-row">
+                        <i class="fa-solid fa-location-arrow"></i>
+                        <span><strong>起點：</strong>京都河原町站 (飯店旁)</span>
+                    </div>
+                    <div class="detail-row">
+                        <i class="fa-solid fa-arrow-right"></i>
+                        <span><strong>搭乘：</strong>往「大阪梅田」方向，在<strong>「桂」</strong>站下車</span>
+                    </div>
+                    <div class="detail-row">
+                        <i class="fa-solid fa-shuffle"></i>
+                        <span><strong>轉乘：</strong>桂站換乘「嵐山線」至終點</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="timeline-item type-spot">
+                <div class="item-header">
+                    <div class="time-badge">09:00</div>
+                </div>
+                <div class="item-title">🎋 嵐山散策</div>
+                <div class="item-detail">
+                    <span><strong>路線：</strong>渡月橋 → 嵐山大街 → 竹林小徑。<br>午餐建議在天龍寺門口大街享用。</span>
+                </div>
+            </div>
+
+            <div class="timeline-item type-transport">
+                <div class="item-header">
+                    <div class="time-badge">13:30</div>
+                    <div class="cost-tag">¥510</div>
+                </div>
+                <div class="item-title">🚃 JR 大移動 (往宇治)</div>
+                <div class="item-detail">
+                    <div class="note-box">
+                        <strong>注意：</strong>請走至「JR 嵯峨嵐山站」搭車 (在竹林北邊)。
+                    </div>
+                    <div class="detail-row">
+                        <i class="fa-solid fa-train"></i>
+                        <span>1. 搭 JR 嵯峨野線往「京都」方向。</span>
+                    </div>
+                    <div class="detail-row">
+                        <i class="fa-solid fa-train"></i>
+                        <span>2. 京都站轉乘 JR 奈良線 (往奈良方向) 至「宇治」。</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="timeline-item type-spot">
+                <div class="item-header">
+                    <div class="time-badge">14:30</div>
+                </div>
+                <div class="item-title">🍵 宇治平等院</div>
+                <div class="item-detail">
+                    <span>參觀國寶鳳凰堂，表參道吃抹茶冰淇淋 (中村藤吉/伊藤久右衛門)。</span>
+                </div>
+            </div>
+
+            <div class="timeline-item type-transport">
+                <div class="item-header">
+                    <div class="time-badge">17:00</div>
+                    <div class="cost-tag">¥410</div>
+                </div>
+                <div class="item-title">🚇 回程完美轉乘術</div>
+                <div class="item-detail">
+                    <div class="detail-row">
+                        <span>1. <strong>JR：</strong>宇治 → 東福寺 (往京都方向)</span>
+                    </div>
+                    <div class="detail-row">
+                        <span>2. <strong>轉乘：</strong>東福寺站內轉京阪電鐵 (走路2分鐘)</span>
+                    </div>
+                    <div class="detail-row">
+                        <span>3. <strong>京阪：</strong>東福寺 → 祇園四條 (往出町柳方向)</span>
+                    </div>
+                    <span>此路線回飯店最近，不用走回京都車站。</span>
+                </div>
+            </div>
+        </div>
+
+        <div id="bus-info" class="tab-content">
+            <div class="day-summary" style="border-left-color: #e74c3c;">
+                <div>
+                    <h2>🚌 交通時刻表</h2>
+                    <p>重要巴士發車時間查詢</p>
+                </div>
+            </div>
+
+            <div class="bus-section">
+                <h3 style="color: var(--primary-color); margin-bottom: 10px;">
+                    <i class="fa-solid fa-bus"></i> 21 號系統巴士
+                </h3>
+                <p style="font-size: 14px; color: #666; margin-bottom: 5px;">
+                    <strong>起點：</strong>神戶喜來登 1F 門口<br>
+                    <strong>目的：</strong>往 三宮 / 新神戶
+                </p>
+                <table class="schedule-table">
+                    <thead>
+                        <tr>
+                            <th>發車時間</th>
+                            <th>備註</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>08:15</strong></td>
+                            <td>早班車</td>
+                        </tr>
+                        <tr>
+                            <td><strong>08:45</strong></td>
+                            <td></td>
+                        </tr>
+                        <tr style="background-color: #eef2ff;">
+                            <td><strong style="color: blue;">09:15</strong></td>
+                            <td>★ 最推薦 (去動物王國)</td>
+                        </tr>
+                        <tr style="background-color: #eef2ff;">
+                            <td><strong style="color: blue;">09:45</strong></td>
+                            <td>★ 最推薦 (去新幹線)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>10:15</strong></td>
+                            <td></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="bus-section">
+                <h3 style="color: var(--spot-color); margin-bottom: 10px;">
+                    <i class="fa-solid fa-bus"></i> 206 號公車 (循環線)
+                </h3>
+                <p style="font-size: 14px; color: #666; margin-bottom: 5px;">
+                    <strong>搭乘點：</strong>京都車站烏丸口 <strong>D2 站牌</strong><br>
+                    <strong>目的：</strong>往 清水寺 / 祇園
+                </p>
+                <div class="note-box" style="margin-bottom: 10px;">
+                    班次非常密集，約 8-10 分鐘一班。
+                </div>
+                <table class="schedule-table">
+                    <thead>
+                        <tr>
+                            <th>小時</th>
+                            <th>預估發車分鐘</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>11:00</strong></td>
+                            <td>00, 07, 15, 22, 30, 37, 45, 52</td>
+                        </tr>
+                        <tr>
+                            <td><strong>12:00</strong></td>
+                            <td>00, 07, 15, 22, 30, 37, 45, 52</td>
+                        </tr>
+                        <tr>
+                            <td><strong>13:00</strong></td>
+                            <td>00, 07, 15, 22, 30, 37, 45, 52</td>
+                        </tr>
+                        <tr>
+                            <td><strong>14:00</strong></td>
+                            <td>00, 07, 15, 22, 30, 37, 45, 52</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
+
+    </div>
+
+    <script>
+        function switchTab(tabId, element) {
+            // 隱藏所有內容
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.remove('active');
+            });
+
+            // 移除所有導航激活狀態
+            document.querySelectorAll('.nav-item').forEach(nav => {
+                nav.classList.remove('active');
+            });
+
+            // 顯示選中的內容
+            document.getElementById(tabId).classList.add('active');
+            
+            // 激活選中的導航
+            element.classList.add('active');
+
+            // 滾動到頂部
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
